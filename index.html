@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essence de Paris — Bar à Parfum</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var pg = document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  var tb = document.getElementById('tab-'+id);
+  if(tb) tb.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<style>
+/* ════════════════════════════════
+   VARIABLES & RESET
+════════════════════════════════ */
+:root {
+  --noir:     #0A0608;
+  --bord:     #1A0610;
+  --bord2:    #2D0F1E;
+  --bord3:    #3D1428;
+  --gold:     #C9A84C;
+  --gold2:    #E8C97A;
+  --gold3:    #F5E6BC;
+  --cream:    #F0E6D3;
+  --dim:      rgba(240,230,211,0.55);
+  --dim2:     rgba(240,230,211,0.75);
+  --card:     rgba(26,6,16,0.85);
+}
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--noir);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ════════════════════════════════
+   BACKGROUND MULTICOUCHE
+════════════════════════════════ */
+.bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -5%,  #3b0f2a 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 80%,  #2d0f1e 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 60%,  #1a0610 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #200810 0%, transparent 50%),
+    linear-gradient(160deg, #0A0608 0%, #1A0610 45%, #0A0608 100%);
+}
+
+/* Motif Art Déco en fond */
+.bg-deco {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10 L110 60 L60 110 L10 60 Z' stroke='%23C9A84C' stroke-width='0.8' fill='none'/%3E%3Cpath d='M60 25 L95 60 L60 95 L25 60 Z' stroke='%23C9A84C' stroke-width='0.5' fill='none'/%3E%3Ccircle cx='60' cy='60' r='8' stroke='%23C9A84C' stroke-width='0.5' fill='none'/%3E%3Cline x1='60' y1='0' x2='60' y2='25' stroke='%23C9A84C' stroke-width='0.5'/%3E%3Cline x1='60' y1='95' x2='60' y2='120' stroke='%23C9A84C' stroke-width='0.5'/%3E%3Cline x1='0' y1='60' x2='25' y2='60' stroke='%23C9A84C' stroke-width='0.5'/%3E%3Cline x1='95' y1='60' x2='120' y2='60' stroke='%23C9A84C' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* Particules dorées */
+.particles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--gold); opacity: 0;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(100vh) scale(0) rotate(0deg);   opacity: 0; }
+  5%   { opacity: .6; }
+  90%  { opacity: .15; }
+  100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+}
+
+/* ════════════════════════════════
+   PAGE SYSTEM
+════════════════════════════════ */
+.page { display: none !important; }
+.page.active { display: block !important; animation: pgIn .45s ease; }
+@keyframes pgIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* ════════════════════════════════
+   NAVIGATION
+════════════════════════════════ */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(10,6,8,.96);
+  border-bottom: 1px solid rgba(201,168,76,.18);
+  backdrop-filter: blur(14px);
+}
+.nav-brand { cursor: pointer; display: flex; flex-direction: column; }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 500; letter-spacing: .2em;
+  color: var(--gold2); text-transform: uppercase;
+}
+.nav-logo em { font-style: italic; color: var(--cream); }
+.nav-sub {
+  font-size: .5rem; letter-spacing: .3em; color: var(--dim); text-transform: uppercase;
+}
+.nav-links { display: flex; align-items: center; gap: .3rem; }
+.nav-tab {
+  padding: .38rem .9rem;
+  background: transparent; border: 1px solid transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .58rem; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--dim);
+  cursor: pointer; transition: all .3s;
+}
+.nav-tab:hover { color: var(--gold2); border-color: rgba(201,168,76,.2); }
+.nav-tab.active { color: var(--gold2); border-color: rgba(201,168,76,.35); background: rgba(201,168,76,.06); }
+.nav-insta {
+  display: flex; align-items: center; gap: .45rem;
+  text-decoration: none; margin-left: .5rem;
+  padding: .38rem .9rem;
+  font-size: .55rem; font-weight: 600; letter-spacing: .12em;
+  color: var(--noir); text-transform: uppercase;
+  background: var(--gold); transition: all .3s;
+}
+.nav-insta:hover { background: var(--gold2); }
+.nav-insta svg { width: 12px; height: 12px; fill: var(--noir); }
+
+/* ════════════════════════════════
+   SHARED COMPONENTS
+════════════════════════════════ */
+.page-wrap { padding-top: 60px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* Ornement Art Déco — ligne avec losange central */
+.orn {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 auto; width: fit-content;
+}
+.orn-line { height: 1px; width: 60px; background: linear-gradient(to right, transparent, var(--gold)); }
+.orn-line.rev { background: linear-gradient(to left, transparent, var(--gold)); }
+.orn-diamond {
+  width: 8px; height: 8px;
+  background: var(--gold); transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.orn-diamond-sm {
+  width: 5px; height: 5px;
+  border: 1px solid var(--gold); transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.orn-full {
+  display: flex; align-items: center; gap: .6rem; justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.orn-full-line { height: 1px; flex: 1; max-width: 80px; background: linear-gradient(to right, transparent, rgba(201,168,76,.5)); }
+.orn-full-line.rev { background: linear-gradient(to left, transparent, rgba(201,168,76,.5)); }
+
+.label-gold {
+  font-size: .58rem; font-weight: 600; letter-spacing: .4em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: .8rem;
+}
+.big-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 400; line-height: 1.12; color: var(--cream);
+}
+.big-title em { font-style: italic; color: var(--gold2); }
+.body-text { font-size: .85rem; line-height: 1.9; color: var(--dim2); }
+.deco-vline { width:1px; height:60px; background:linear-gradient(to bottom,transparent,var(--gold),transparent); margin:0 auto; }
+
+/* Coin Art Déco */
+.corner-tr { position:absolute;top:0;right:0;width:40px;height:40px;border-top:1px solid rgba(201,168,76,.4);border-right:1px solid rgba(201,168,76,.4); }
+.corner-bl { position:absolute;bottom:0;left:0;width:40px;height:40px;border-bottom:1px solid rgba(201,168,76,.4);border-left:1px solid rgba(201,168,76,.4); }
+.corner-tl { position:absolute;top:0;left:0;width:40px;height:40px;border-top:1px solid rgba(201,168,76,.25);border-left:1px solid rgba(201,168,76,.25); }
+.corner-br { position:absolute;bottom:0;right:0;width:40px;height:40px;border-bottom:1px solid rgba(201,168,76,.25);border-right:1px solid rgba(201,168,76,.25); }
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero {
+  position: relative; z-index:10;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 7rem 2rem 5rem;
+}
+.hero-badge {
+  font-size: .55rem; font-weight: 600; letter-spacing: .45em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.8rem;
+  animation: fadeUp .8s ease .1s both;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 400; line-height: 1; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--cream);
+  margin-bottom: .2rem;
+  animation: fadeUp .8s ease .25s both;
+}
+.hero-title-em {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-style: italic; font-weight: 400;
+  color: var(--gold2); letter-spacing: .02em;
+  display: block; margin-bottom: 1.5rem;
+  animation: fadeUp .8s ease .38s both;
+}
+.hero-orn { margin-bottom: 1.5rem; animation: fadeUp .8s ease .5s both; }
+.hero-sub {
+  font-size: .78rem; font-weight: 300; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--dim);
+  max-width: 480px; line-height: 1.8;
+  margin-bottom: 2.5rem;
+  animation: fadeUp .8s ease .6s both;
+}
+.hero-pills {
+  display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 4rem;
+  animation: fadeUp .8s ease .72s both;
+}
+.hero-pill {
+  font-size: .56rem; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--gold);
+  border: 1px solid rgba(201,168,76,.3); padding: .38rem 1rem;
+  background: rgba(201,168,76,.05);
+}
+.hero-scroll {
+  display: flex; flex-direction: column; align-items: center; gap: .7rem;
+  font-size: .5rem; letter-spacing: .3em; color: var(--dim); text-transform: uppercase;
+  animation: fadeUp .8s ease 1s both;
+}
+.hero-scroll-line { width:1px; height:44px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2.5s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:.2;} 50%{opacity:.8;} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+
+/* Grands SVG bouteille déco en fond hero */
+.hero-bottle-deco {
+  position: absolute; bottom:0; right:5%; opacity:.04; pointer-events:none; z-index:-1;
+  animation: bottleFloat 8s ease-in-out infinite;
+}
+@keyframes bottleFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+
+/* ════════════════════════════════
+   COLLECTION
+════════════════════════════════ */
+.coll-header {
+  position: relative; z-index:10;
+  padding: 5rem 2rem 2.5rem;
+  max-width: 1200px; margin: 0 auto;
+  text-align: center;
+}
+.coll-grid {
+  position: relative; z-index:10;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+}
+
+/* Carte parfum */
+.pcard {
+  position: relative;
+  background: var(--card);
+  border: 1px solid rgba(201,168,76,.15);
+  padding: 2rem 1.8rem;
+  overflow: hidden;
+  transition: all .4s cubic-bezier(.25,.46,.45,.94);
+  cursor: pointer;
+  animation: cardIn .7s ease both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(18px);} to{opacity:1;transform:translateY(0);} }
+.pcard::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(201,168,76,.07) 0%, transparent 55%, rgba(45,15,30,.5) 100%);
+  opacity:0; transition:opacity .4s;
+}
+.pcard::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform:scaleX(0); transform-origin:center; transition:transform .4s;
+}
+.pcard:hover::before { opacity:1; }
+.pcard:hover::after  { transform:scaleX(1); }
+.pcard:hover {
+  border-color: rgba(201,168,76,.45);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 30px rgba(201,168,76,.07);
+}
+
+.pcard-num {
+  font-family: 'Playfair Display', serif;
+  font-size: .65rem; font-weight: 400; letter-spacing: .2em;
+  color: rgba(201,168,76,.4); margin-bottom: .8rem;
+}
+.bottle-wrap { height:80px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+.bottle-svg {
+  animation: spin 10s linear infinite;
+  filter: drop-shadow(0 2px 10px rgba(201,168,76,.15));
+  transition: filter .4s;
+}
+.pcard:hover .bottle-svg { animation-duration:4s; filter:drop-shadow(0 4px 16px rgba(201,168,76,.4)); }
+@keyframes spin {
+  0%  {transform:rotateY(0deg) scaleX(1);}
+  25% {transform:rotateY(90deg) scaleX(.05);}
+  50% {transform:rotateY(180deg) scaleX(1);}
+  75% {transform:rotateY(270deg) scaleX(.05);}
+  100%{transform:rotateY(360deg) scaleX(1);}
+}
+
+.pcard-badges { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.7rem; }
+.badge {
+  font-size: .48rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; padding: .18rem .55rem;
+}
+.bdg-g  { color:var(--gold);  border:1px solid rgba(201,168,76,.4);  background:rgba(201,168,76,.08); }
+.bdg-r  { color:#d4a0b8;      border:1px solid rgba(212,160,184,.3); background:rgba(212,160,184,.06); }
+.bdg-w  { color:#b0c4d8;      border:1px solid rgba(176,196,216,.3); background:rgba(176,196,216,.06); }
+
+.pcard-stars { font-size:.7rem; color:var(--gold); margin-bottom:.5rem; }
+.pcard-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 500; color: var(--cream); margin-bottom: .25rem;
+}
+.pcard-insp {
+  font-size:.56rem; font-weight:400; letter-spacing:.12em;
+  color:rgba(201,168,76,.7); text-transform:uppercase; margin-bottom:.8rem;
+  font-style:italic;
+}
+.pcard-divline { width:30px; height:1px; background:linear-gradient(to right,var(--gold),transparent); margin-bottom:.8rem; }
+.pcard-sillage {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:.98rem; line-height:1.65; color:var(--dim2); margin-bottom:1.2rem;
+}
+.pcard-sillage::before { content:'\201C'; font-size:1.5rem; color:var(--gold); opacity:.4; line-height:0; vertical-align:-.3em; margin-right:.1rem; }
+.notes-lbl { font-size:.5rem; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:rgba(201,168,76,.6); margin-bottom:.65rem; }
+
+/* Notes animées */
+.notes-wrap { display:flex; flex-wrap:wrap; gap:.4rem; }
+.note-b {
+  display:inline-flex; align-items:center; gap:.35rem;
+  font-size:.58rem; padding:.22rem .65rem;
+  background:rgba(201,168,76,.07); border:1px solid rgba(201,168,76,.18);
+  color:rgba(240,230,211,.82); cursor:default;
+  animation:noteFloat 3.5s ease-in-out infinite;
+  transition:all .3s;
+  position:relative;
+}
+.note-b:hover { background:rgba(201,168,76,.18); border-color:rgba(201,168,76,.5); color:var(--cream); transform:translateY(-3px) scale(1.04); box-shadow:0 4px 14px rgba(201,168,76,.12); }
+.note-icon { display:inline-block; animation:iconPulse 2.8s ease-in-out infinite; }
+.note-b:nth-child(1){animation-delay:0s;} .note-b:nth-child(2){animation-delay:.3s;} .note-b:nth-child(3){animation-delay:.6s;} .note-b:nth-child(4){animation-delay:.9s;} .note-b:nth-child(5){animation-delay:1.2s;}
+@keyframes noteFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+@keyframes iconPulse { 0%,100%{transform:scale(1);opacity:.7;} 50%{transform:scale(1.25) rotate(10deg);opacity:1;} }
+.note-b::after { content:'◆'; position:absolute; top:-7px; right:-3px; font-size:.35rem; color:var(--gold); opacity:0; animation:sparkle 2.2s ease-in-out infinite; }
+.note-b:hover::after { opacity:1; }
+@keyframes sparkle { 0%,100%{transform:scale(.8) rotate(0);opacity:.2;} 50%{transform:scale(1.3) rotate(180deg);opacity:1;} }
+
+/* ════════════════════════════════
+   PAGE HERO (pages intérieures)
+════════════════════════════════ */
+.pg-hero {
+  position:relative; z-index:10;
+  padding: 6rem 2rem 3.5rem; text-align:center;
+  max-width:800px; margin:0 auto;
+}
+.pg-hero .big-title { margin-top:.8rem; }
+
+/* ════════════════════════════════
+   TARIFS
+════════════════════════════════ */
+.price-wrap { position:relative; z-index:10; max-width:1100px; margin:0 auto; padding:0 2rem 5rem; }
+.price-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:1.5rem; }
+
+.pricec {
+  position:relative; overflow:hidden;
+  background:var(--card); border:1px solid rgba(201,168,76,.18);
+  padding:2.5rem 2rem;
+  transition:all .4s;
+}
+.pricec:hover { border-color:rgba(201,168,76,.45); transform:translateY(-5px); box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(201,168,76,.07); }
+.pricec::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right,transparent,var(--gold),transparent); transform:scaleX(0); transform-origin:center; transition:transform .4s; }
+.pricec:hover::after { transform:scaleX(1); }
+.pricec.feat { background:linear-gradient(145deg,#2d0f1e,#1a0610); border-color:rgba(201,168,76,.4); }
+.pricec.feat::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(201,168,76,.08),transparent); pointer-events:none; }
+
+.pc-pop {
+  position:absolute; top:-1px; left:50%; transform:translateX(-50%);
+  font-size:.48rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  background:var(--gold); color:var(--noir); padding:.22rem 1rem;
+}
+.pc-ico {
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:400;
+  font-size:2rem; color:rgba(201,168,76,.25); margin-bottom:.8rem; display:block;
+}
+.pc-name { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:500; color:var(--cream); margin-bottom:.3rem; }
+.pc-base { font-size:.54rem; letter-spacing:.14em; color:rgba(240,230,211,.45); text-transform:uppercase; margin-bottom:1.5rem; }
+.pc-price { font-family:'Playfair Display',serif; font-size:3.8rem; font-weight:400; color:var(--gold2); line-height:1; margin-bottom:.3rem; }
+.pc-price sup { font-size:1.4rem; vertical-align:top; margin-top:.5rem; display:inline-block; color:var(--gold); }
+.pc-psub { font-size:.54rem; letter-spacing:.14em; color:rgba(240,230,211,.4); text-transform:uppercase; margin-bottom:2rem; }
+.pc-div { height:1px; background:linear-gradient(to right,transparent,rgba(201,168,76,.25),transparent); margin-bottom:1.5rem; }
+.pc-list { list-style:none; margin-bottom:1.5rem; }
+.pc-list li { font-size:.78rem; line-height:1.75; color:var(--dim2); padding:.28rem 0; display:flex; gap:.65rem; align-items:flex-start; }
+.pc-list li::before { content:'◆'; font-size:.35rem; color:var(--gold); flex-shrink:0; margin-top:.45rem; }
+.pc-list li strong { color:var(--cream); font-weight:600; }
+.pricec.feat .pc-list li strong { color:var(--gold2); }
+.pc-plus { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; color:var(--gold2); margin-bottom:1.5rem; }
+.pc-opt  { font-size:.62rem; color:rgba(240,230,211,.4); margin-bottom:1.3rem; padding-left:.9rem; border-left:2px solid rgba(201,168,76,.2); }
+.pc-btn {
+  display:block; width:100%; text-align:center; padding:.8rem 1.5rem;
+  border:1px solid rgba(201,168,76,.4); background:transparent;
+  color:var(--gold2); font-family:'Montserrat',sans-serif;
+  font-size:.6rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; transition:all .3s;
+}
+.pc-btn:hover { background:var(--gold); color:var(--noir); border-color:var(--gold); }
+.pricec.feat .pc-btn { background:rgba(201,168,76,.12); border-color:var(--gold); }
+.pricec.feat .pc-btn:hover { background:var(--gold); color:var(--noir); }
+
+/* ════════════════════════════════
+   SUPPLÉMENTS
+════════════════════════════════ */
+.supp-wrap { position:relative; z-index:10; max-width:760px; margin:0 auto; padding:0 2rem 5rem; }
+.supp-box { position:relative; background:var(--card); border:1px solid rgba(201,168,76,.18); padding:2.5rem; overflow:hidden; }
+.supp-title { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:500; color:var(--cream); margin-bottom:.4rem; }
+.supp-sub   { font-size:.72rem; color:var(--dim); margin-bottom:2rem; }
+.supp-div   { height:1px; background:linear-gradient(to right,transparent,rgba(201,168,76,.25),transparent); margin-bottom:1.8rem; }
+.supp-row   { display:flex; justify-content:space-between; align-items:center; padding:.85rem 0; border-bottom:1px solid rgba(201,168,76,.08); }
+.supp-row:last-child { border-bottom:none; }
+.supp-name  { font-size:.8rem; color:var(--cream); font-weight:500; margin-bottom:.15rem; }
+.supp-desc  { font-size:.65rem; color:var(--dim); }
+.supp-price { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--gold2); font-weight:400; white-space:nowrap; margin-left:1.5rem; }
+
+/* ════════════════════════════════
+   AVIS
+════════════════════════════════ */
+.testi-grid {
+  position:relative; z-index:10;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+  max-width:1200px; margin:0 auto; padding:0 2rem 5rem;
+}
+.tc {
+  position:relative; background:var(--card); border:1px solid rgba(201,168,76,.15);
+  padding:2rem 1.8rem; overflow:hidden; transition:all .35s;
+}
+.tc:hover { border-color:rgba(201,168,76,.4); transform:translateY(-4px); box-shadow:0 15px 45px rgba(0,0,0,.6); }
+.tc::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right,transparent,var(--gold),transparent); transform:scaleX(0); transform-origin:center; transition:transform .35s; }
+.tc:hover::after { transform:scaleX(1); }
+.tc-q { font-family:'Playfair Display',serif; font-size:3rem; color:rgba(201,168,76,.2); line-height:1; margin-bottom:.6rem; }
+.tc-txt { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; line-height:1.7; color:var(--dim2); margin-bottom:1.5rem; }
+.tc-stars { font-size:.75rem; color:var(--gold); margin-bottom:.5rem; }
+.tc-name { font-size:.68rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--cream); }
+.tc-ev   { font-size:.58rem; color:var(--dim); margin-top:.15rem; }
+
+/* ════════════════════════════════
+   CONTACT
+════════════════════════════════ */
+.contact-wrap { position:relative; z-index:10; max-width:880px; margin:0 auto; padding:0 2rem 6rem; }
+.contact-box {
+  position:relative; overflow:hidden;
+  background:linear-gradient(145deg,#2d0f1e,#1a0610);
+  border:1px solid rgba(201,168,76,.3); padding:3.5rem;
+}
+.contact-box::before {
+  content:'E'; position:absolute;
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:20rem; font-weight:400; line-height:1;
+  color:rgba(201,168,76,.03); right:-3rem; top:-4rem;
+  pointer-events:none; user-select:none;
+}
+.contact-pre   { font-size:.56rem; font-weight:600; letter-spacing:.4em; text-transform:uppercase; color:var(--gold); margin-bottom:.7rem; }
+.contact-title { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:400; color:var(--cream); margin-bottom:.5rem; }
+.contact-title em { font-style:italic; color:var(--gold2); }
+.contact-sub   { font-size:.78rem; color:rgba(240,230,211,.5); margin-bottom:2.5rem; line-height:1.7; }
+.contact-orn   { margin-bottom:2.5rem; }
+.contact-grid  { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2.5rem; }
+.cp { padding:1.5rem; background:rgba(201,168,76,.04); border:1px solid rgba(201,168,76,.12); position:relative; }
+.cp-name { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold2); margin-bottom:1rem; }
+.cp-item { display:flex; align-items:center; gap:.7rem; margin-bottom:.6rem; }
+.cp-lbl  { font-size:.56rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(240,230,211,.3); width:48px; flex-shrink:0; }
+.cp-val  { font-size:.75rem; color:rgba(240,230,211,.85); }
+.cp-val a { color:rgba(240,230,211,.85); text-decoration:none; transition:color .2s; }
+.cp-val a:hover { color:var(--gold2); }
+.contact-zone { font-size:.68rem; color:rgba(240,230,211,.4); margin-bottom:2rem; }
+
+/* QR */
+.qr-section { display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.qr-card    { text-align:center; flex:1; min-width:130px; max-width:160px; }
+.qr-name    { font-size:.6rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold2); margin-bottom:.35rem; }
+.qr-phone   { font-size:.55rem; color:rgba(240,230,211,.35); margin-bottom:.8rem; letter-spacing:.1em; }
+.qr-box     { background:var(--cream); padding:7px; display:inline-block; margin-bottom:.7rem; }
+.qr-hint    { font-size:.5rem; color:rgba(240,230,211,.3); letter-spacing:.1em; text-transform:uppercase; margin-bottom:.5rem; }
+.wa-btn     { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .75rem; background:rgba(37,211,102,.1); border:1px solid rgba(37,211,102,.25); color:#7ed49a; text-decoration:none; font-size:.54rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; transition:all .25s; }
+.wa-btn:hover { background:rgba(37,211,102,.2); }
+.wa-btn svg { width:11px; height:11px; fill:#7ed49a; }
+.insta-btn  { display:inline-flex; align-items:center; gap:.6rem; padding:.75rem 1.6rem; background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.3); color:var(--gold2); text-decoration:none; font-size:.62rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:all .3s; }
+.insta-btn:hover { background:rgba(201,168,76,.18); }
+.insta-btn svg { width:14px; height:14px; fill:var(--gold); }
+
+/* ════════════════════════════════
+   À PROPOS
+════════════════════════════════ */
+.about-wrap { position:relative; z-index:10; max-width:1100px; margin:0 auto; padding:0 2rem 6rem; }
+.about-story {
+  display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+  margin-bottom:5rem; padding-bottom:5rem;
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+.about-visual {
+  background:linear-gradient(145deg,#2d0f1e,#1a0610);
+  border:1px solid rgba(201,168,76,.2); padding:3rem 2.5rem;
+  position:relative; overflow:hidden;
+}
+.about-visual::before { content:'"'; position:absolute; top:-1.5rem; left:1rem; font-family:'Playfair Display',serif; font-size:10rem; color:rgba(201,168,76,.05); line-height:1; }
+.about-pull { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:1.35rem; color:var(--cream); line-height:1.6; position:relative; z-index:1; margin-bottom:1.5rem; }
+.about-pull em { color:var(--gold2); font-style:normal; }
+.about-pull-sub { font-size:.65rem; color:rgba(240,230,211,.35); letter-spacing:.12em; text-transform:uppercase; }
+
+.about-vals { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.5rem; margin-bottom:4rem; }
+.about-val {
+  position:relative; background:var(--card); border:1px solid rgba(201,168,76,.14);
+  padding:2rem 1.8rem; overflow:hidden; transition:all .35s;
+}
+.about-val:hover { border-color:rgba(201,168,76,.35); }
+.about-val::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right,transparent,var(--gold),transparent); transform:scaleX(0); transform-origin:center; transition:transform .35s; }
+.about-val:hover::after { transform:scaleX(1); }
+.av-num { font-family:'Playfair Display',serif; font-size:3rem; font-weight:400; color:rgba(201,168,76,.12); line-height:1; margin-bottom:.8rem; }
+.av-title { font-size:.68rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--gold2); margin-bottom:.7rem; }
+.av-desc  { font-size:.78rem; line-height:1.75; color:var(--dim2); }
+
+/* BIENTÔT */
+.soon-wrap { background:var(--card); border:1px solid rgba(201,168,76,.15); padding:2.5rem; margin-bottom:3rem; position:relative; overflow:hidden; }
+.soon-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem; }
+.soon-card { background:rgba(201,168,76,.04); padding:2rem 1.5rem; border-left:2px solid rgba(201,168,76,.25); }
+.soon-tag  { display:inline-block; font-size:.48rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; padding:.18rem .6rem; background:rgba(201,168,76,.1); color:var(--gold); margin-bottom:.8rem; }
+.soon-name { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--cream); margin-bottom:.5rem; }
+.soon-desc { font-size:.75rem; line-height:1.72; color:var(--dim2); }
+
+/* ════════════════════════════════
+   FOOTER
+════════════════════════════════ */
+.site-footer {
+  position:relative; z-index:10;
+  background:linear-gradient(180deg,#0A0608,#1A0610);
+  border-top:1px solid rgba(201,168,76,.15);
+  padding:3rem 2rem; text-align:center;
+}
+.footer-orn { margin-bottom:1.5rem; }
+.footer-logo { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--cream); margin-bottom:.3rem; }
+.footer-logo em { font-style:italic; color:var(--gold2); }
+.footer-sub { font-size:.52rem; letter-spacing:.28em; color:rgba(240,230,211,.3); text-transform:uppercase; }
+
+/* ════════════════════════════════
+   FAB
+════════════════════════════════ */
+.fab { position:fixed; bottom:1.5rem; right:1.5rem; z-index:300; display:flex; flex-direction:column; gap:.4rem; align-items:flex-end; }
+.fab-btn { padding:.48rem 1rem; background:rgba(10,6,8,.95); color:var(--gold2); border:1px solid rgba(201,168,76,.3); font-family:'Montserrat',sans-serif; font-size:.52rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:all .25s; white-space:nowrap; box-shadow:0 4px 18px rgba(0,0,0,.4); }
+.fab-btn:hover { background:rgba(201,168,76,.12); border-color:var(--gold); color:var(--cream); }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:900px){
+  nav { padding:0 1rem; }
+  .nav-links { gap:.15rem; }
+  .nav-tab { padding:.35rem .6rem; font-size:.52rem; }
+  .nav-insta { display:none; }
+  .about-story { grid-template-columns:1fr; gap:2.5rem; }
+  .soon-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .contact-box { padding:2rem 1.5rem; }
+  .coll-grid { padding:0 1rem; }
+}
+@media(max-width:600px){
+  .price-grid { grid-template-columns:1fr; }
+  .testi-grid { padding:0 1rem 4rem; }
+  .about-vals { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-deco"></div>
+<div class="particles" id="ptcl"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand" onclick="showPage('collection')">
+    <div class="nav-logo">Essence <em>de Paris</em></div>
+    <div class="nav-sub">Bar à parfum · Inspirations de niche</div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-tab active" id="tab-collection"   onclick="showPage('collection')">Collection</button>
+    <button class="nav-tab"        id="tab-prestations"  onclick="showPage('prestations')">Prestations</button>
+    <button class="nav-tab"        id="tab-avis"         onclick="showPage('avis')">Avis & Contact</button>
+    <button class="nav-tab"        id="tab-apropos"      onclick="showPage('apropos')">À propos</button>
+    <a class="nav-insta" href="https://www.instagram.com/gs.fastfood?igsh=MXFjZm8xMzdoNTlmdw==" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @gs.fastfood
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════════ PAGE 1 — COLLECTION ══════════════════ -->
+<div class="page active" id="page-collection">
+<div class="page-wrap">
+
+<section class="hero">
+  <div class="hero-badge">◆ Bar à parfum · Île-de-France ◆</div>
+  <h1 class="hero-title">Essence</h1>
+  <span class="hero-title-em">de Paris</span>
+  <div class="hero-orn">
+    <div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div>
+  </div>
+  <p class="hero-sub">Des extraits de parfum inspirés des plus grandes maisons de niche, pensés pour marquer les esprits.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Mariages</span>
+    <span class="hero-pill">Anniversaires</span>
+    <span class="hero-pill">Événements privés</span>
+    <span class="hero-pill">Bar à parfum</span>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Découvrir</span></div>
+  <!-- Déco bouteille fond -->
+  <div class="hero-bottle-deco">
+    <svg width="260" height="420" viewBox="0 0 260 420" fill="none">
+      <rect x="95" y="8" width="70" height="40" rx="6" stroke="#C9A84C" stroke-width="1.5"/>
+      <rect x="110" y="0" width="40" height="16" rx="3" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.05)"/>
+      <path d="M30 120Q20 80 95 50L165 50Q240 80 230 120L250 400Q250 410 240 410L20 410Q10 410 10 400Z" stroke="#C9A84C" stroke-width="1.5" fill="rgba(201,168,76,.03)"/>
+      <ellipse cx="130" cy="260" rx="60" ry="18" stroke="#C9A84C" stroke-width=".8" opacity=".4"/>
+      <line x1="10" y1="200" x2="250" y2="200" stroke="#C9A84C" stroke-width=".8" opacity=".3"/>
+      <line x1="10" y1="310" x2="250" y2="310" stroke="#C9A84C" stroke-width=".5" opacity=".2"/>
+    </svg>
+  </div>
+</section>
+
+<div class="coll-header">
+  <div class="label-gold">Notre sélection</div>
+  <div class="big-title">8 créations <em>qui restent</em></div>
+  <div style="margin-top:1.5rem;">
+    <div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div>
+  </div>
+</div>
+
+<div class="coll-grid">
+
+  <div class="pcard" style="animation-delay:.05s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 01</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="48" height="80" viewBox="0 0 48 80" fill="none"><rect x="17" y="2" width="14" height="7" rx="1.5" stroke="#C9A84C" stroke-width="1"/><rect x="20" y="0" width="8" height="3.5" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><path d="M6 23Q4 16 17 11L31 11Q44 16 42 23L45 76Q45 78 42 78L6 78Q3 78 3 76Z" stroke="#C9A84C" stroke-width="1" fill="rgba(255,180,80,.06)"/><path d="M6 23Q4 16 17 11L31 11Q44 16 42 23L45 46Q24 54 3 46Z" fill="rgba(255,160,50,.09)"/><line x1="3" y1="39" x2="45" y2="39" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><text x="24" y="66" font-family="serif" font-size="9" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">N</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-g">Best-seller</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">Nectar des îles</div>
+    <div class="pcard-insp">Inspiré de Kirke · MFK</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Un parfum qui donne envie de partir en vacances dès la première vaporisation.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b" style="animation-delay:0s"><span class="note-icon">🌺</span>Fruit de la passion</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🍑</span>Pêche</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">🍐</span>Poire</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">🫐</span>Framboise</span>
+      <span class="note-b" style="animation-delay:1.2s"><span class="note-icon">✦</span>Musc blanc</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.1s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 02</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="44" height="80" viewBox="0 0 44 80" fill="none"><rect x="14" y="2" width="16" height="7" rx="1" stroke="#C9A84C" stroke-width="1"/><rect x="18" y="0" width="8" height="3.5" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><rect x="3" y="9" width="38" height="69" rx="4" stroke="#C9A84C" stroke-width="1" fill="rgba(220,60,80,.05)"/><rect x="3" y="9" width="38" height="28" rx="4" fill="rgba(220,70,90,.07)"/><line x1="3" y1="37" x2="41" y2="37" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><rect x="9" y="46" width="26" height="18" rx="2" stroke="#C9A84C" stroke-width=".6" fill="rgba(201,168,76,.03)"/><text x="22" y="59" font-family="serif" font-size="9" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">P</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-r">Coup de coeur</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">Pomme d'amour</div>
+    <div class="pcard-insp">Inspiré de Kayali Juicy Apple</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Frais, sucré, addictif. C'est souvent le premier que les invitées repèrent.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b" style="animation-delay:0s"><span class="note-icon">🍎</span>Pomme rouge</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🫐</span>Baies sauvages</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">🌸</span>Jasmin</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">🌷</span>Fleur de lotus</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.15s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 03</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="48" height="80" viewBox="0 0 48 80" fill="none"><rect x="17" y="2" width="14" height="7" rx="1.5" stroke="#C9A84C" stroke-width="1"/><rect x="20" y="0" width="8" height="3.5" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><path d="M8 22Q6 13 17 10L31 10Q42 13 40 22L43 76Q43 78 40 78L8 78Q5 78 5 76Z" stroke="#C9A84C" stroke-width="1" fill="rgba(180,20,50,.05)"/><path d="M8 22Q6 13 17 10L31 10Q42 13 40 22L43 45Q24 53 5 45Z" fill="rgba(180,20,50,.08)"/><line x1="5" y1="38" x2="43" y2="38" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><text x="24" y="65" font-family="serif" font-size="9" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">R</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-w">Couture</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">Éclat de rubis</div>
+    <div class="pcard-insp">Inspiré de Rouge Trafalgar</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Un parfum qui se remarque sans faire de bruit. Élégant, fruité, précis.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b"><span class="note-icon">🍓</span>Fraise des bois</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🫐</span>Framboise</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">🍒</span>Cerise</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">🍊</span>Mandarine</span>
+      <span class="note-b" style="animation-delay:1.2s"><span class="note-icon">✦</span>Musc</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.2s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 04</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="52" height="80" viewBox="0 0 52 80" fill="none"><rect x="18" y="2" width="16" height="7" rx="2" stroke="#C9A84C" stroke-width="1"/><rect x="22" y="0" width="8" height="3.5" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><rect x="3" y="9" width="46" height="69" rx="6" stroke="#C9A84C" stroke-width="1" fill="rgba(255,140,0,.04)"/><rect x="3" y="9" width="46" height="24" rx="6" fill="rgba(255,160,30,.07)"/><line x1="3" y1="33" x2="49" y2="33" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><circle cx="26" cy="56" r="11" stroke="#C9A84C" stroke-width=".6" fill="rgba(201,168,76,.03)"/><text x="26" y="60" font-family="serif" font-size="9" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">J</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-g">Best-seller</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+    <div class="pcard-name">Jardin d'Éden</div>
+    <div class="pcard-insp">Inspiré de Erba Pura · Sospiro</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Des agrumes méditerranéens qui tiennent toute la journée — rare pour un parfum frais.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b"><span class="note-icon">🍊</span>Orange de Sicile</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🍋</span>Citron</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">✦</span>Bergamote</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">🌿</span>Corbeille méditerranée</span>
+      <span class="note-b" style="animation-delay:1.2s"><span class="note-icon">✦</span>Vanille</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.25s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 05</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="46" height="82" viewBox="0 0 46 82" fill="none"><rect x="15" y="2" width="16" height="8" rx="2" stroke="#C9A84C" stroke-width="1"/><rect x="19" y="0" width="8" height="4" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><path d="M4 25Q2 17 15 12L31 12Q44 17 42 25L42 78Q42 80 39 80L7 80Q4 80 4 78Z" stroke="#C9A84C" stroke-width="1" fill="rgba(180,100,0,.06)"/><path d="M4 25Q2 17 15 12L31 12Q44 17 42 25L42 51Q23 59 4 51Z" fill="rgba(200,120,0,.08)"/><line x1="4" y1="42" x2="42" y2="42" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><text x="23" y="71" font-family="serif" font-size="9" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">M</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-g">Best-seller</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">Miel de nuit</div>
+    <div class="pcard-insp">Inspiré de Scandal Femme · JPG</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Gourmand, enveloppant, assumé. Ceux qui le portent ne passent pas inaperçus.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b"><span class="note-icon">✦</span>Miel</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🌸</span>Fleur d'oranger</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">🌹</span>Gardénia</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">🌿</span>Patchouli</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.3s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 06</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="46" height="82" viewBox="0 0 46 82" fill="none"><rect x="15" y="2" width="16" height="8" rx="1" stroke="#C9A84C" stroke-width="1"/><rect x="19" y="0" width="8" height="4" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><rect x="3" y="10" width="40" height="70" rx="3" stroke="#C9A84C" stroke-width="1" fill="rgba(20,5,35,.4)"/><rect x="3" y="10" width="40" height="28" rx="3" fill="rgba(60,10,80,.12)"/><line x1="3" y1="38" x2="43" y2="38" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><rect x="10" y="44" width="26" height="20" rx="2" stroke="#C9A84C" stroke-width=".6" fill="rgba(201,168,76,.04)"/><text x="23" y="58" font-family="serif" font-size="9" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">ON</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-w">Signature</span><span class="badge bdg-g">Best-seller</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">Or noir</div>
+    <div class="pcard-insp">Inspiré de Mula Mula Narcotique</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Pour ceux qui veulent que leur parfum raconte quelque chose. Intense et marquant.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b"><span class="note-icon">✦</span>Caramel brûlé</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🍒</span>Cerise noire</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">✦</span>Épices</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">🪵</span>Oud</span>
+      <span class="note-b" style="animation-delay:1.2s"><span class="note-icon">✦</span>Vanille</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.35s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 07</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="48" height="82" viewBox="0 0 48 82" fill="none"><polygon points="24,2 30,9 18,9" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><rect x="17" y="9" width="14" height="6" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.07)"/><path d="M5 26Q3 17 17 14L31 14Q45 17 43 26L46 78Q46 80 43 80L5 80Q2 80 2 78Z" stroke="#C9A84C" stroke-width="1" fill="rgba(200,170,50,.05)"/><path d="M5 26Q3 17 17 14L31 14Q45 17 43 26L46 50Q24 58 2 50Z" fill="rgba(200,170,50,.08)"/><line x1="2" y1="42" x2="46" y2="42" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><text x="24" y="72" font-family="serif" font-size="8" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">CS</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-w">Niche premium</span><span class="badge bdg-g">Futur best-seller</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">Cristal solaire</div>
+    <div class="pcard-insp">Inspiré de Baccarat Rouge 540 · MFK</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Le parfum qu'on reconnaît partout. Sucre brûlé, bois chaud — une vraie signature.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b"><span class="note-icon">✦</span>Safran</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🌸</span>Jasmin</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">🌲</span>Bois de cèdre</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">✦</span>Ambre gris</span>
+    </div>
+  </div>
+
+  <div class="pcard" style="animation-delay:.4s">
+    <div class="corner-tr"></div><div class="corner-bl"></div>
+    <div class="pcard-num">N° 08</div>
+    <div class="bottle-wrap"><svg class="bottle-svg" width="46" height="82" viewBox="0 0 46 82" fill="none"><rect x="15" y="2" width="16" height="8" rx="2" stroke="#C9A84C" stroke-width="1"/><rect x="19" y="0" width="8" height="4" rx="1" stroke="#C9A84C" stroke-width=".8" fill="rgba(201,168,76,.1)"/><path d="M4 24Q4 10 23 10Q42 10 42 24L42 78Q42 80 39 80L7 80Q4 80 4 78Z" stroke="#C9A84C" stroke-width="1" fill="rgba(40,10,80,.06)"/><path d="M4 24Q4 10 23 10Q42 10 42 24L42 46Q23 54 4 46Z" fill="rgba(60,20,100,.09)"/><line x1="4" y1="40" x2="42" y2="40" stroke="#C9A84C" stroke-width=".5" opacity=".35"/><circle cx="23" cy="62" r="10" stroke="#C9A84C" stroke-width=".6" fill="rgba(201,168,76,.03)"/><text x="23" y="66" font-family="serif" font-size="8" fill="rgba(201,168,76,.45)" text-anchor="middle" font-style="italic">OM</text></svg></div>
+    <div class="pcard-badges"><span class="badge bdg-w">Niche premium</span></div>
+    <div class="pcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="pcard-name">L'orient mystique</div>
+    <div class="pcard-insp">Inspiré de Asmara · Maison Crivelli</div>
+    <div class="pcard-divline"></div>
+    <div class="pcard-sillage">Frais au départ, chaud en sillage. Un parfum qui s'adapte à celui qui le porte.</div>
+    <div class="notes-lbl">Notes olfactives</div>
+    <div class="notes-wrap">
+      <span class="note-b"><span class="note-icon">✦</span>Bergamote</span>
+      <span class="note-b" style="animation-delay:.3s"><span class="note-icon">🌸</span>Fleur d'oranger</span>
+      <span class="note-b" style="animation-delay:.6s"><span class="note-icon">🌿</span>Patchouli</span>
+      <span class="note-b" style="animation-delay:.9s"><span class="note-icon">✦</span>Ambre</span>
+      <span class="note-b" style="animation-delay:1.2s"><span class="note-icon">✦</span>Vanille</span>
+    </div>
+  </div>
+
+</div><!-- /coll-grid -->
+<div style="height:5rem;"></div>
+</div>
+</div><!-- /page-collection -->
+
+<!-- ══════════════════ PAGE 2 — PRESTATIONS ══════════════════ -->
+<div class="page" id="page-prestations">
+<div class="page-wrap">
+
+  <div class="pg-hero">
+    <div class="label-gold">◆ Nos formules ◆</div>
+    <div class="big-title">Ce qu'on <em>propose</em></div>
+    <div style="margin:1.5rem auto;"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+    <p class="body-text" style="max-width:560px;margin:0 auto;">Trois formules pensées pour s'adapter à chaque événement et chaque budget. Tout est inclus, on s'occupe du reste.</p>
+  </div>
+
+  <div class="price-wrap">
+    <div class="price-grid">
+
+      <div class="pricec">
+        <div class="corner-tr"></div><div class="corner-bl"></div>
+        <div class="pc-ico">I</div>
+        <div class="pc-name">L'écrin signature</div>
+        <div class="pc-base">Pour 100 invités · Prêt à offrir</div>
+        <div class="pc-price"><sup>€</sup>200</div>
+        <div class="pc-psub">Livraison et mise en place incluses</div>
+        <div class="pc-div"></div>
+        <ul class="pc-list">
+          <li>100 flacons 10ml dans un <strong>sac en papier blanc</strong></li>
+          <li>Un <strong>autocollant personnalisé</strong> au nom des mariés avec la date</li>
+          <li>On livre et installe tout sur place avant l'arrivée des invités</li>
+        </ul>
+        <div class="pc-opt">+ Carte personnalisée possible en option</div>
+        <div class="pc-plus">Un beau cadeau sans prise de tête.</div>
+        <a class="pc-btn" href="/cdn-cgi/l/email-protection#cfaea4aebca7adaebdbdaabc8fa8a2aea6a3e1aca0a2f0bcbaada5aaacbbf29d0c66bcaabdb9aebba6a0a1ef2d4f5bef83e80c66acbda6a1efbca6a8a1aebbbabdaae9ada0abb6f28da0a1a5a0babde3eaff8eeaff8e85aaefbca0baa7aea6bbaaefbd0c66bcaabdb9aabdefa3aeefa9a0bda2baa3aaef83e80c66acbda6a1efbca6a8a1aebbbabdaae1eaff8eeaff8e81a0a2efe0ef9fbd0c66a1a0a2eff5eaff8e9bb6bfaaefabe80c66b90c66a1aaa2aaa1bbeff5eaff8e8baebbaaeff5eaff8e83a6aabaeff5eaff8e81a0a2adbdaaefabe8a6a1b9a6bb0c66bceff5eaff8e89bdaea8bdaea1acaaeff5eaff8eeaff8e82aabdaca6efee">Réserver cette formule</a>
+      </div>
+
+      <div class="pricec feat">
+        <div class="corner-tr"></div><div class="corner-bl"></div>
+        <div class="pc-pop">◆ La plus choisie ◆</div>
+        <div class="pc-ico" style="margin-top:1rem;">II</div>
+        <div class="pc-name">L'atelier olfactif</div>
+        <div class="pc-base">Pour 100 invités · Animation interactive</div>
+        <div class="pc-price"><sup>€</sup>300</div>
+        <div class="pc-psub">5h d'animation · Conseiller sur place · 100 cadeaux</div>
+        <div class="pc-div"></div>
+        <ul class="pc-list">
+          <li>Un de nous deux est là pendant <strong>5 heures</strong></li>
+          <li>Stand élégant monté et décoré par nos soins</li>
+          <li>Chaque invité choisit sa fragrance parmi les 8</li>
+          <li>100 flacons dans un <strong>sac blanc</strong> avec <strong>autocollant personnalisé</strong></li>
+        </ul>
+        <div class="pc-opt">+ Carte personnalisée possible en option</div>
+        <div class="pc-plus">Le moment dont tout le monde parle après.</div>
+        <a class="pc-btn" href="/cdn-cgi/l/email-protection#5e3f353f2d363c3f2c2c3b2d1e39333f3732703d3133612d2b3c343b3d2a630c9df72d3b2c283f2a3731307ebcdeca7e12793f2a3b32373b2c7e3132383f3d2a3738783c313a27631c313034312b2c727b6e1f7b6e1f143b7e2d312b363f372a3b7e2c9df72d3b2c283b2c7e323f7e38312c332b323b7e12793f2a3b32373b2c7e3132383f3d2a3738707b6e1f7b6e1f1031337e717e0e2c9df73031337e647b6e1f0a272e3b7e3a799df7289df7303b333b302a7e647b6e1f1a3f2a3b7e647b6e1f12373b2b7e647b6e1f1031333c2c3b7e3a79373028372a9df72d7e647b6e1f182c3f392c3f303d3b7e647b6e1f7b6e1f133b2c3d377e7f">Réserver cette formule</a>
+      </div>
+
+      <div class="pricec">
+        <div class="corner-tr"></div><div class="corner-bl"></div>
+        <div class="pc-ico">III</div>
+        <div class="pc-name">L'expérience royale</div>
+        <div class="pc-base">Pour 200 invités · Tout inclus</div>
+        <div class="pc-price"><sup>€</sup>450</div>
+        <div class="pc-psub">Pour les grands événements</div>
+        <div class="pc-div"></div>
+        <ul class="pc-list">
+          <li>Tout le contenu de l'atelier olfactif</li>
+          <li>Volume étendu à <strong>200 flacons</strong></li>
+          <li><strong>Offert</strong> — coffret pour les mariés, deux flacons 50ml</li>
+        </ul>
+        <div class="pc-plus">On gère tout. Vous profitez de votre journée.</div>
+        <a class="pc-btn" href="/cdn-cgi/l/email-protection#d9b8b2b8aab1bbb8ababbcaa99beb4b8b0b5f7bab6b4e6aaacbbb3bcbaade48b1a70aabcabafb8adb0b6b7f93b594df995febca1a91a70abb0bcb7babcf9abb6a0b8b5bcffbbb6bda0e49bb6b7b3b6acabf5fce998fce99893bcf9aab6acb1b8b0adbcf9ab1a70aabcabafbcabf9b5b8f9bfb6abb4acb5bcf995febca1a91a70abb0bcb7babcf9abb6a0b8b5bcf7fce998fce99897b6b4f9f6f989ab1a70b7b6b4f9e3fce9988da0a9bcf9bdfe1a70af1a70b7bcb4bcb7adf9e3fce9989db8adbcf9e3fce99895b0bcacf9e3fce99897b6b4bbabbcf9bdfeb0b7afb0ad1a70aaf9e3fce9989fabb8beabb8b7babcf9e3fce998fce99894bcabbab0f9f8">Réserver cette formule</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="supp-wrap">
+    <div class="supp-box">
+      <div class="corner-tr"></div><div class="corner-bl"></div>
+      <div class="supp-title">Les extras</div>
+      <div class="supp-sub">Tout ce qu'on peut ajouter à votre formule.</div>
+      <div class="supp-div"></div>
+      <div class="supp-row">
+        <div><div class="supp-name">Grand flacon mariés (50ml)</div><div class="supp-desc">Le parfum de leur choix en version longue durée</div></div>
+        <div class="supp-price">30 €</div>
+      </div>
+      <div class="supp-row">
+        <div><div class="supp-name">Pochons organza</div><div class="supp-desc">Pour envelopper chaque flacon — lot de 100</div></div>
+        <div class="supp-price">35 €</div>
+      </div>
+      <div class="supp-row">
+        <div><div class="supp-name">Heure d'animation en plus</div><div class="supp-desc">Si vous voulez qu'on reste plus longtemps</div></div>
+        <div class="supp-price">50 € / h</div>
+      </div>
+      <div class="supp-row">
+        <div><div class="supp-name">Déplacement</div><div class="supp-desc">Gratuit dans un rayon de 15 km (Sarcelles), puis :</div></div>
+        <div class="supp-price">0,60 € / km</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <div class="footer-orn"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+    <div class="footer-logo">Essence <em>de Paris</em></div>
+    <div class="footer-sub">Bar à parfum · 2025 · Île-de-France</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════ PAGE 3 — AVIS & CONTACT ══════════════════ -->
+<div class="page" id="page-avis">
+<div class="page-wrap">
+
+  <div class="pg-hero">
+    <div class="label-gold">◆ Ils nous ont fait confiance ◆</div>
+    <div class="big-title">Des événements qu'on a <em>déjà animés</em></div>
+    <div style="margin:1.5rem auto;"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+    <p class="body-text" style="max-width:540px;margin:0 auto;">Voici quelques retours de personnes avec qui on a travaillé. On est fiers de chaque événement qu'on a animé.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">Un service d'exception pour notre mariage. Les invités ont adoré choisir leur parfum — certains en ont reparlé des semaines après.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tc-name">Priya & Lucas</div><div class="tc-ev">Mariage · Val-d'Oise · janvier 2026</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">J'ai organisé une soirée privée pour mes 35 ans et le bar à parfum a été le clou du spectacle. Tout le monde est reparti avec son flacon personnalisé.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tc-name">Camille D.</div><div class="tc-ev">Évènement privé · Paris · septembre 2025</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">Stéphane et Akash sont professionnels, ponctuels et passionnés. Les fragrances sont de très haute qualité. Nos 120 invités étaient ravis.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tc-name">Divya & Matthieu</div><div class="tc-ev">Mariage · Yvelines · mars 2026</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">Les parfums sont vraiment de qualité, mes amies ont cru que j'avais dépensé une fortune ! Résultat magnifique, juste un léger délai de livraison.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><div class="tc-name">Yasmine B.</div><div class="tc-ev">Anniversaire · Seine-Saint-Denis · novembre 2025</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">Le coffret mariés offert avec la formule royale était splendide. Les parfums tiennent vraiment toute la journée. Une expérience mémorable.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;<span style="opacity:.2;">&#9733;</span></div><div class="tc-name">Ishaan & Léa</div><div class="tc-ev">Mariage · Hauts-de-Seine · février 2026</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">Rapport qualité-prix imbattable. On voulait offrir quelque chose d'original à nos collaborateurs — le résultat a largement dépassé les attentes.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tc-name">Nicolas F.</div><div class="tc-ev">Évènement privé · La Défense · octobre 2025</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">La personnalisation totale — nos prénoms et la date sur chaque autocollant. Cristal solaire a été le grand succès de la soirée d'anniversaire.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><div class="tc-name">Ananya R.</div><div class="tc-ev">Anniversaire · Essonne · décembre 2025</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">On cherchait une idée originale pour notre mariage et le bar à parfum a dépassé toutes nos attentes. Le stand était vraiment beau.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tc-name">Sofia & Arjun</div><div class="tc-ev">Mariage · Seine-et-Marne · juin 2025</div></div>
+    <div class="tc"><div class="corner-tr"></div><div class="corner-bl"></div><div class="tc-q">"</div><div class="tc-txt">Pour mon anniversaire surprise, le bar à parfum était le moment le plus mémorable. Or noir — je reçois encore des compliments trois mois plus tard.</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;<span style="opacity:.2;">&#9733;</span></div><div class="tc-name">Julien M.</div><div class="tc-ev">Anniversaire · Val-de-Marne · août 2025</div></div>
+  </div>
+
+  <div class="contact-wrap">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div class="label-gold">◆ Prenez contact ◆</div>
+      <div class="big-title">On vous répond <em>rapidement</em></div>
+    </div>
+    <div class="contact-box">
+      <div class="corner-tr"></div><div class="corner-bl"></div>
+      <div class="contact-pre">Nous contacter</div>
+      <div class="contact-title">Essence <em>de Paris</em></div>
+      <div class="contact-orn"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+      <div class="contact-sub">Écrivez-nous pour un devis, une question, ou juste pour en parler — on répond vite.</div>
+      <div class="contact-grid">
+        <div class="cp"><div class="corner-tl"></div><div class="corner-br"></div>
+          <div class="cp-name">Akash</div>
+          <div class="cp-item"><div class="cp-lbl">Tél.</div><div class="cp-val"><a href="tel:0769777076">07 69 77 70 76</a></div></div>
+          <div class="cp-item"><div class="cp-lbl">Email</div><div class="cp-val"><a href="/cdn-cgi/l/email-protection#1f7e747e6c777d7e6d6d7a6c5f78727e7673317c7072"><span class="__cf_email__" data-cfemail="c5a4aea4b6ada7a4b7b7a0b685a2a8a4aca9eba6aaa8">[email&#160;protected]</span></a></div></div>
+        </div>
+        <div class="cp"><div class="corner-tl"></div><div class="corner-br"></div>
+          <div class="cp-name">Stéphane</div>
+          <div class="cp-item"><div class="cp-lbl">Tél.</div><div class="cp-val"><a href="tel:0660047498">06 60 04 74 98</a></div></div>
+          <div class="cp-item"><div class="cp-lbl">Email</div><div class="cp-val"><a href="/cdn-cgi/l/email-protection#fd8e89988d959a928d94c4c8bd959289909c9491d39e9290"><span class="__cf_email__" data-cfemail="7b080f1e0b131c140b12424e3b13140f161a121755181416">[email&#160;protected]</span></a></div></div>
+        </div>
+      </div>
+      <div class="contact-zone">On se déplace partout en Île-de-France · Acompte 30% à la réservation</div>
+      <div style="font-size:.5rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,168,76,.45);margin-bottom:1rem;">◆ Scanner pour WhatsApp ◆</div>
+      <div class="qr-section">
+        <div class="qr-card"><div class="qr-name">Akash</div><div class="qr-phone">07 69 77 70 76</div><div class="qr-box" id="qr-akash"></div><div class="qr-hint">Scanner</div><a class="wa-btn" href="https://wa.me/33769777076?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20Essence%20de%20Paris%20!" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a></div>
+        <div class="qr-card"><div class="qr-name">Stéphane</div><div class="qr-phone">06 60 04 74 98</div><div class="qr-box" id="qr-stephane"></div><div class="qr-hint">Scanner</div><a class="wa-btn" href="https://wa.me/33660047498?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20Essence%20de%20Paris%20!" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a></div>
+      </div>
+      <div style="text-align:right;margin-top:1.5rem;">
+        <a class="insta-btn" href="https://www.instagram.com/gs.fastfood?igsh=MXFjZm8xMzdoNTlmdw==" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>Suivre @gs.fastfood</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <div class="footer-orn"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+    <div class="footer-logo">Essence <em>de Paris</em></div>
+    <div class="footer-sub">Bar à parfum · 2025 · Île-de-France</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════ PAGE 4 — À PROPOS ══════════════════ -->
+<div class="page" id="page-apropos">
+<div class="page-wrap">
+
+  <div class="pg-hero">
+    <div class="label-gold">◆ Notre histoire ◆</div>
+    <div class="big-title">Qui on est, <em>et pourquoi on fait ça</em></div>
+    <div style="margin:1.5rem auto;"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+  </div>
+
+  <div class="about-wrap">
+    <div class="about-story">
+      <div>
+        <div class="label-gold">Akash & Stéphane</div>
+        <div class="big-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-top:.8rem;">Deux potes,<br><em>une idée simple.</em></div>
+        <div style="width:30px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:1.5rem 0;"></div>
+        <p class="body-text">On s'appelle Akash et Stéphane. On est deux potes d'Île-de-France avec la même obsession : offrir des trucs de grande qualité, sans les tarifs des grandes maisons. On a appris, on a investi, on s'est formés — et aujourd'hui on propose des extraits à 25% de concentration et des animations soignées qui donnent l'impression d'avoir dépensé bien plus.</p>
+        <p class="body-text" style="margin-top:1rem;">L'idée était simple : pourquoi les cadeaux d'invités seraient-ils toujours les mêmes ? Les dragées... On voulait quelque chose de mémorable, de personnel, d'accessible. C'est comme ça qu'Essence de Paris est né.</p>
+        <p class="body-text" style="margin-top:1rem;">Nos tarifs sont accessibles parce qu'on veut avant tout vous arranger. On préfère vous laisser un souvenir incroyable — et que vous reveniez pour le prochain événement.</p>
+      </div>
+      <div class="about-visual">
+        <div class="corner-tr"></div><div class="corner-bl"></div>
+        <div class="about-pull">Offrir une expérience <em>digne des grandes maisons</em>, sans le prix des grandes maisons.</div>
+        <div class="about-pull-sub">Notre mission depuis le premier jour</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div class="label-gold">◆ Ce qui nous définit ◆</div>
+      <div class="big-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">Nos <em>valeurs</em></div>
+    </div>
+    <div class="about-vals">
+      <div class="about-val"><div class="corner-tr"></div><div class="av-num">01</div><div class="av-title">Qualité premium</div><div class="av-desc">Des extraits à 25% de concentration — pas des eaux de toilette. Ça tient vraiment toute la journée.</div></div>
+      <div class="about-val"><div class="corner-tr"></div><div class="av-num">02</div><div class="av-title">Tout personnalisé</div><div class="av-desc">Votre nom, votre date — sur chaque flacon. Les gens gardent le flacon même vide.</div></div>
+      <div class="about-val"><div class="corner-tr"></div><div class="av-num">03</div><div class="av-title">Service humain</div><div class="av-desc">Du devis jusqu'à la fin de la soirée, on est là. Pas de no-show, pas de surprise.</div></div>
+      <div class="about-val"><div class="corner-tr"></div><div class="av-num">04</div><div class="av-title">Tarifs honnêtes</div><div class="av-desc">Du professionnel à des prix qui ne font pas mal. Pas de formule cachée — au centime près.</div></div>
+    </div>
+
+    <div class="soon-wrap">
+      <div class="corner-tr"></div><div class="corner-bl"></div>
+      <div class="label-gold">◆ Bientôt disponible ◆</div>
+      <div class="big-title" style="font-size:clamp(1.4rem,3vw,2rem);margin-top:.6rem;">Ce qui arrive <em>bientôt</em></div>
+      <div class="soon-grid">
+        <div class="soon-card"><div class="soon-tag">Bientôt disponible</div><div class="soon-name">Le téléphone souvenir</div><div class="soon-desc">Un téléphone vintage posé sur une table. Chaque invité enregistre un message pour les mariés. Un souvenir qui touche vraiment.</div></div>
+        <div class="soon-card"><div class="soon-tag">Bientôt disponible</div><div class="soon-name">Porte-clés en direct</div><div class="soon-desc">On fabrique des porte-clés personnalisés pendant l'événement. Photo, prénom, date — les invités repartent avec quelque chose d'unique.</div></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:1.5rem 0 1rem;">
+      <button onclick="showPage('avis')" style="padding:.85rem 2.5rem;background:transparent;color:var(--gold2);border:1px solid rgba(201,168,76,.4);font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;" onmouseover="this.style.background='rgba(201,168,76,.1)'" onmouseout="this.style.background='transparent'">Voir les avis et nous contacter</button>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <div class="footer-orn"><div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line rev"></div></div></div>
+    <div class="footer-logo">Essence <em>de Paris</em></div>
+    <div class="footer-sub">Bar à parfum · 2025 · Île-de-France</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ FAB ══ -->
+<div class="fab">
+  <button class="fab-btn" onclick="showPage('collection')">◆ Collection</button>
+  <button class="fab-btn" onclick="showPage('prestations')">◆ Prestations</button>
+  <button class="fab-btn" onclick="showPage('avis')">◆ Avis & Contact</button>
+  <button class="fab-btn" onclick="showPage('apropos')">◆ À propos</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts
